@@ -1,0 +1,54 @@
+from yacs.config import CfgNode as CN
+
+_C = CN()
+
+#Drug feature extractor
+_C.DRUG = CN()
+_C.DRUG.NODE_IN_FEATS = 75
+_C.DRUG.PADDING = True
+_C.DRUG.HIDDEN_LAYERS = [128, 128, 128]
+_C.DRUG.NODE_IN_EMBEDDING = 128
+_C.DRUG.TAP_LAYER = 1
+_C.DRUG.USE_TAP = False
+
+
+# Protein feature extractor
+_C.PROTEIN = CN()
+_C.PROTEIN.NAME = "ESM_MLP_150M"
+_C.PROTEIN.IN_DIM = 320
+_C.PROTEIN.HIDDEN_DIM = 320
+_C.PROTEIN.TARGET_DIM = 320
+
+# MLP decoder
+_C.DECODER = CN()
+_C.DECODER.NAME = "MLP"
+_C.DECODER.IN_DIM = 256
+_C.DECODER.HIDDEN_DIM = 512
+_C.DECODER.OUT_DIM = 128
+_C.DECODER.BINARY = 1
+
+# SOLVER
+_C.SOLVER = CN()
+_C.SOLVER.MAX_EPOCH = 100
+_C.SOLVER.BATCH_SIZE = 64
+_C.SOLVER.NUM_WORKERS = 0
+_C.SOLVER.LR = 5e-5
+_C.SOLVER.SEED = 2048
+
+_C.RESULT = CN()
+_C.RESULT.OUTPUT_DIR = './result'
+
+_C.POOL = CN()
+_C.POOL.DIM = 128
+_C.POOL.RATIO = 0.5
+
+_C.INTER = CN()
+_C.INTER.DIM = 128
+
+_C.STAGE = CN()
+_C.STAGE.POOL = False
+_C.STAGE.INTER = False
+_C.STAGE.NUM = 2
+
+def get_cfg_defaults():
+    return _C.clone()
